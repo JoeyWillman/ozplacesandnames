@@ -1,0 +1,169 @@
+/* Basic layout reset */
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, sans-serif;
+  display: flex;
+  flex-direction: column;
+  background: #f9fafb;
+}
+
+/* Header & footer */
+.app-header {
+  padding: 0.75rem 1rem;
+  background: #065f46; /* deep green */
+  color: #ecfdf5;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.2);
+}
+
+.app-header h1 {
+  margin: 0 0 0.2rem 0;
+  font-size: 1.3rem;
+  letter-spacing: 0.03em;
+}
+
+.app-header p {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.app-footer {
+  padding: 0.4rem 1rem;
+  background: #0f172a;
+  color: #e5e7eb;
+  font-size: 0.8rem;
+}
+
+/* Map fills remaining space */
+#map {
+  flex: 1 1 auto;
+}
+
+/* Popup styles */
+.leaflet-popup-content {
+  margin: 0.4rem 0.5rem 0.5rem 0.5rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.leaflet-popup-content h3 {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.1rem;
+}
+
+.leaflet-popup-content p {
+  margin: 0 0 0.35rem 0;
+}
+
+/* Type pill */
+.place-type-pill {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: #e0f2fe;
+  color: #0369a1;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+
+/* Popup photo */
+.popup-photo {
+  display: block;
+  max-width: 230px;
+  max-height: 160px;
+  width: auto;
+  height: auto;
+  border-radius: 4px;
+  object-fit: cover;
+  margin-top: 0.25rem;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.35);
+}
+
+/* Mobile tweaks */
+@media (max-width: 600px) {
+  .app-header h1 {
+    font-size: 1.05rem;
+  }
+
+  .app-header p {
+    font-size: 0.8rem;
+  }
+
+  .popup-photo {
+    max-width: 190px;
+    max-height: 130px;
+  }
+}
+/* -------------------------------------- */
+/*           CUSTOM MAP MARKERS           */
+/* -------------------------------------- */
+
+.city-icon,
+.uninc-icon {
+  border-radius: 50%;
+  border: 2px solid #00000020;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* City / Town / Village / CDP marker */
+.city-icon {
+  background: #2563eb; /* blue-600 */
+  width: 18px;
+  height: 18px;
+}
+
+/* Unincorporated marker */
+.uninc-icon {
+  background: #f59e0b; /* amber-500 */
+  width: 16px;
+  height: 16px;
+}
+
+/* Center the SVG so Leaflet positions it properly */
+.custom-div-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* -------------------------------------- */
+/*      INTERACTIVE MARKER HOVER / LABEL  */
+/* -------------------------------------- */
+
+/* Smooth animation for icons */
+.city-icon,
+.uninc-icon {
+  transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+}
+
+/* Hover state applied via JS */
+.custom-div-icon.marker-hover .city-icon,
+.custom-div-icon.marker-hover .uninc-icon {
+  transform: scale(1.25);
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.35);
+}
+
+/* Tooltip = label (lighter, map-like) */
+.leaflet-tooltip.place-label-tooltip {
+  background: #ffffff;
+  color: #111827; /* neutral dark gray */
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.15);
+  padding: 2px 8px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.18);
+}
+
+.leaflet-tooltip.place-label-tooltip::before {
+  display: none; /* remove the little arrow for a cleaner pill */
+}

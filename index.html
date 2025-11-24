@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ozaukee County, WI: Places and Names</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Leaflet CSS (no integrity / crossorigin to avoid blocking) -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  />
+
+  <!-- Your stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Ozaukee County, WI: Places and Names</h1>
+    <p>Click a marker to learn how each place got its name.</p>
+  </header>
+
+  <div id="map"></div>
+
+  <footer class="app-footer">
+    <span>Basemap &copy; OpenStreetMap &amp; CARTO</span>
+  </footer>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- PapaParse for CSV loading -->
+  <script src="https://unpkg.com/papaparse@5.4.1/papaparse.min.js"></script>
+
+  <!-- Your main script -->
+  <script src="main.js"></script>
+</body>
+</html>
